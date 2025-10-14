@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Gars vs Fille 💘</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fff6f8;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #e84393;
+    }
+    .question {
+      background: #ffeef3;
+      padding: 15px;
+      margin: 20px auto;
+      border-radius: 10px;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      background: #e84393;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #d63075;
+    }
+    .result {
+      font-size: 1.3em;
+      margin-top: 30px;
+      font-weight: bold;
+      color: #2d3436;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💞 Quiz Gars vs Fille 💞</h1>
+  <p>Un test léger et humoristique sur l’amour, l’amitié et la survie en couple 😄</p>
+
+  <div id="quiz"></div>
+  <button id="submit">Voir le résultat</button>
+  <div id="result" class="result"></div>
+
+  <script>
+    const quizData = [
+      { q: "Quand la fille dit « c’est correct », le gars devrait :", a: ["Cacher son téléphone", "Comprendre que rien n’est correct", "Se sauver en courant"] },
+      { q: "Le gars prépare une surprise romantique. La fille réagit :", a: ["C’est louche…", "Aww… c’est pour moi ou pour toi?", "Elle filme tout pour TikTok"] },
+      { q: "Le secret d’un couple heureux, c’est :", a: ["L’humour", "Le Wi-Fi stable", "Savoir quand se taire"] },
+      { q: "Quand il y a dispute, le premier qui parle :", a: ["Perd", "Gagne… mais dort sur le divan", "Fait Uber Eats"] },
+      { q: "Leur activité de couple préférée :", a: ["Se taquiner à propos de qui ronfle", "Netflix sans finir une série", "Deviner qui oublie de sortir le chat"] },
+      { q: "Si le gars choisit le film, la fille :", a: ["S’endort avant l’intro", "Commente chaque scène", "Regarde son cell"] },
+      { q: "Quand la fille propose une sortie :", a: ["Une marche… de 12 km", "Le gars porte son sac", "Ça finit dans un café"] },
+      { q: "Le sport préféré du couple :", a: ["Le ping-pong verbal", "Les câlins compétitifs", "La négociation du thermostat"] },
+      { q: "Le gars cuisine :", a: ["Comme un pro", "Avec improvisation dangereuse", "YouTube + Uber Eats"] },
+      { q: "La fille, devant un buffet :", a: ["Choix équilibrés… émotionnellement", "Goûte à tout", "Cache une assiette"] },
+      { q: "Le plat du couple :", a: ["Tacos", "Poutine", "Sushi"] },
+      { q: "Le drame culinaire du siècle :", a: ["Pizza sans fromage", "Avocat trop dur", "Manger sans l’autre"] },
+      { q: "Leur définition du bonheur :", a: ["Un dimanche sans plans", "Un café partagé", "Rire au mauvais moment"] },
+      { q: "Si la fille est stressée, le gars :", a: ["Apporte du chocolat", "Offre un massage", "Se cache jusqu’à ce que ça passe"] },
+      { q: "Le remède universel du couple :", a: ["Un câlin", "Une commande de bouffe", "Dire 't’avais raison'"] },
+      { q: "Ce qui les rend heureux :", a: ["Les blagues de l’autre", "Le silence partagé", "Quand c’est pas leur tour de payer"] },
+      { q: "Leur plus grande qualité commune :", a: ["La complicité", "Le sarcasme", "Les fous rires à 2 h du matin"] },
+      { q: "L’amour pour eux, c’est :", a: ["Être soi-même", "Partager les frites", "Écouteurs et secrets"] },
+      { q: "L’amitié dans le couple, c’est :", a: ["Rire des défauts", "Dire la vérité", "Comploter contre la vaisselle"] },
+      { q: "En un mot, ils sont :", a: ["Incompatibles mais parfaits", "Explosifs mais tendres", "Le chaos le plus doux du monde"] },
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+
+    quizData.forEach((item, i) => {
+      const questionDiv = document.createElement('div');
+      questionDiv.className = 'question';
+      questionDiv.innerHTML = `<h3>${i + 1}. ${item.q}</h3>`;
+      item.a.forEach((ans, j) => {
+        questionDiv.innerHTML += `
+          <label>
+            <input type="radio" name="q${i}" value="${ans}">
+            ${ans}
+          </label><br>
+        `;
+      });
+      quizContainer.appendChild(questionDiv);
+    });
+
+    document.getElementById('submit').addEventListener('click', () => {
+      const total = quizData.length;
+      const checked = document.querySelectorAll('input[type="radio"]:checked').length;
+      const score = Math.floor((checked / total) * (70 + Math.random() * 30)); // score aléatoire pour fun
+      const msg =
+        score > 80 ? "🔥 Couple légendaire — l’amour survit même au Wi-Fi lent!" :
+        score > 60 ? "💞 Solides, un peu fous, mais heureux!" :
+        score > 40 ? "😂 Une belle amitié… avec option câlins." :
+        "😅 Vous survivez à coups de sarcasme et Uber Eats.";
+      document.getElementById('result').innerText = `Résultat : ${score}% — ${msg}`;
+    });
+  </script>
+
+</body>
+</html>
